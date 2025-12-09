@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر KING | شحن الألعاب الرقمية</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #050505;
+            --secondary-bg: #111111;
+            --accent-gold: #FFD700;
+            --accent-gold: #FFD700;
+            --accent-blue: #00F0FF;
+            --accent-green: #39FF14;
+            --text-main: #FFFFFF;
+            --text-muted: #CCCCCC;
+            --card-bg: rgba(25, 25, 25, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 5px;
+        }
+
+        /* --- Animations --- */
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue);
+            }
+
+            50% {
+                text-shadow: 0 0 20px var(--accent-blue), 0 0 30px var(--accent-blue);
+            }
+
+            100% {
+                text-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulse-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+
+        /* --- Layout & Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-bg);
+            background: var(--accent-gold);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            color: var(--primary-bg);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Particles Background (CSS only for simplicity/performance in 1 file) */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            animation: move-particle 20s infinite linear;
+            opacity: 0.5;
+        }
+
+        @keyframes move-particle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* --- Top Up Section --- */
+        .top-up-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        /* --- Payment Section --- */
+        .payment-card {
+            background: linear-gradient(135deg, #111, #1a1a1a);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--accent-blue);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 60%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .payment-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 20px 0;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            border: 1px solid #333;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-green);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--secondary-bg);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Simplified for mobile example */
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="mobile-menu-btn">☰</div>
+                <div class="nav-links">
+                    <a href="#contact">تواصل معنا</a>
+                    <a href="#payment">طرق الدفع</a>
+                    <a href="#topup">اشحن الآن</a>
+                    <a href="#home">الرئيسية</a>
+                </div>
+                <a href="#" class="logo">KING STORE</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="particles" id="particles-container"></div>
+        <div class="container hero-content">
+            <h1>متجر <span style="color: var(--accent-gold);">KING</span></h1>
+            <p>المستقبل في شحن الألعاب الرقمية. سرعة، أمان، وتقنيات ذكية.</p>
+            <a href="#topup" class="btn">ابدأ الشحن الآن</a>
+        </div>
+    </section>
+
+    <!-- Top Up Section -->
+    <section id="topup">
+        <div class="container">
+            <h2>شحن الألعاب</h2>
+            <form class="top-up-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>اختر اللعبة</label>
+                    <select class="form-control" required>
+                        <option value="">-- اختر اللعبة --</option>
+                        <option value="pubg">PUBG Mobile</option>
+                        <option value="freefire">Free Fire</option>
+                        <option value="cod">Call of Duty Mobile</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ID اللاعب</label>
+                    <input type="text" class="form-control" placeholder="أدخل الآيدي الخاص بك" required>
+                </div>
+                <div class="form-group">
+                    <label>اختر الباقة</label>
+                    <select class="form-control" required>
+                        <option value="">-- اختر المبلغ --</option>
+                        <option value="60">60 شدة / جوهرة</option>
+                        <option value="325">325 شدة / جوهرة</option>
+                        <option value="660">660 شدة / جوهرة</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section id="payment" style="background: var(--secondary-bg);">
+        <div class="container">
+            <h2>وسيلة الدفع</h2>
+            <div class="payment-card">
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">الدفع متاح حصرياً عبر</p>
+                <h3 style="color: #c90000; font-size: 2rem; margin-bottom: 10px;">Vodafone Cash</h3>
+                <div class="payment-number">01060466764</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">يرجى إرسال لقطة الشاشة بعد التحويل لتأكيد طلبك
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <h3>رقم الهاتف</h3>
+                    <p>01060466764</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>adelreda304@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 KING Store. جميع الحقوق محفوظة. Designed with AI Power.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generate Particles
+        const particlesContainer = document.getElementById('particles-container');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.opacity = Math.random();
+            // Randomly assign blue or green
+            particle.style.background = Math.random() > 0.5 ? 'var(--accent-blue)' : 'var(--accent-green)';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Form Handling
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+
+            btn.innerText = 'جاري المعالجة...';
+            btn.style.background = '#333';
+
+            setTimeout(() => {
+                alert('تم استلام طلبك بنجاح! سيتم التواصل معك قريباً لتأكيد الدفع.');
+                btn.innerText = originalText;
+                btn.style.background = 'var(--accent-gold)';
+                e.target.reset();
+            }, 1500);
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile Menu Toggle (Simple)
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.right = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'rgba(5,5,5,0.95)';
+                navLinks.style.padding = '20px';
+                navLinks.style.textAlign = 'center';
+            }
+        });
+    </script>
+</body>
+
+</html>
